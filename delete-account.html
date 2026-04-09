@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حذف الحساب - المحاسب الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green-1: #3bba5c;
+      --green-2: #2d9e4e;
+      --teal-1: #2aacb8;
+      --teal-2: #1e8a96;
+      --yellow: #f5c518;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1a2e22;
+      --muted: #6b8070;
+      --border: #d6e8dc;
+      --danger: #e53e3e;
+      --danger-light: #fff5f5;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1a6b35 0%, #1a8a6b 100%);
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(255, 255, 255, 0.07) 0%, transparent 70%);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .logo-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+    }
+
+    .logo-text {
+      color: white;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 16px 40px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-title h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .page-title p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Warning box */
+    .warning-box {
+      background: #fff8e1;
+      border: 1.5px solid #f5c518;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .warning-icon {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .warning-box p {
+      font-size: 14px;
+      color: #7a5c00;
+      line-height: 1.7;
+    }
+
+    /* Steps card */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2 .icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--green-1), var(--teal-1));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* Step list */
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 17px;
+      top: 40px;
+      bottom: -4px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--teal-1), var(--border));
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-1), var(--teal-1));
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(43, 172, 184, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-body {
+      padding: 6px 0 24px;
+      flex: 1;
+    }
+
+    .step:last-child .step-body {
+      padding-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Support card */
+    .support-card {
+      background: linear-gradient(135deg, #1a6b35 0%, #1a8a6b 100%);
+      border-radius: 18px;
+      padding: 26px 24px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(26, 107, 53, 0.25);
+    }
+
+    .support-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .support-card p {
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: #1a6b35;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .support-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--green-1);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .logo-text {
+        font-size: 20px;
+      }
+
+      .logo-img {
+        width: 52px;
+        height: 52px;
+      }
+
+      .card {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-wrap">
+      <!-- Replace src with the actual hosted logo URL -->
+      <img class="logo-img" src="logo.png"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+        alt="شعار المحاسب الذكي">
+      <div id="logo-fallback"
+        style="display:none; width:64px; height:64px; background:white; border-radius:16px; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(0,0,0,0.2);">
+        🧮</div>
+      <div class="logo-text">المحاسب الذكي</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>حذف الحساب</h1>
+      <p>يمكنك حذف حسابك باتباع الخطوات أدناه</p>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <p>
+        <strong>تنبيه:</strong> حذف الحساب عملية دائمة ولا يمكن التراجع عنها. سيتم حذف جميع بياناتك بشكل نهائي بما في
+        ذلك المبيعات والمنتجات والمصروفات والديون.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span class="icon">📋</span>
+        خطوات حذف الحساب
+      </h2>
+      <ul class="steps">
+        <li class="step">
+          <div class="step-num">١</div>
+          <div class="step-body">
+            <div class="step-title">افتح التطبيق وسجّل الدخول</div>
+            <div class="step-desc">افتح تطبيق المحاسب الذكي وتأكد من تسجيل الدخول بحسابك.</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">٢</div>
+          <div class="step-body">
+            <div class="step-title">انتقل إلى الإعدادات</div>
+            <div class="step-desc">اضغط على أيقونة الإعدادات في القائمة الرئيسية أو من خلال القائمة الجانبية.</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">٣</div>
+          <div class="step-body">
+            <div class="step-title">اختر "التواصل مع الدعم الفني"</div>
+            <div class="step-desc">داخل صفحة الإعدادات، ابحث عن خيار التواصل أو الدعم الفني واضغط عليه.</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">٤</div>
+          <div class="step-body">
+            <div class="step-title">أرسل طلب حذف الحساب</div>
+            <div class="step-desc">أرسل رسالة للدعم الفني تطلب فيها حذف حسابك. يرجى ذكر البريد الإلكتروني المرتبط
+              بالحساب لتسريع العملية.</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">٥</div>
+          <div class="step-body">
+            <div class="step-title">تأكيد الحذف</div>
+            <div class="step-desc">سيقوم فريق الدعم بمراجعة طلبك والتواصل معك لتأكيد هوية الحساب ثم إتمام عملية الحذف
+              خلال 48 ساعة.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="support-card">
+      <h2>تحتاج مساعدة؟</h2>
+      <p>
+        إذا واجهتك أي مشكلة في اتباع الخطوات أعلاه، يمكنك التواصل مع فريق الدعم الفني مباشرة عبر البريد الإلكتروني.
+      </p>
+      <a class="support-btn" href="mailto:support@example.com">
+        ✉️ تواصل مع الدعم
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة © <span id="year"></span> &nbsp;·&nbsp; <span>المحاسب الذكي</span>
+  </footer>
+
+  <script>
+    (function () {
+      var y = new Date().getFullYear();
+      var el = document.getElementById('year');
+      if (el) el.textContent = y;
+    })();
+  </script>
+
+</body>
+
+</html>
